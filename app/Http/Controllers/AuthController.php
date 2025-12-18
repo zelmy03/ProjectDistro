@@ -56,7 +56,7 @@ class AuthController extends Controller
 
             $credentials = $request->only(['email', 'password']);
 
-            if (!$token = auth()->attempt($credentials)) {
+            if (!$token = auth('api')->attempt($credentials)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Invalid credentials'
@@ -66,7 +66,7 @@ class AuthController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Login successful',
-                'user' => auth()->user(),
+                'user' => auth('api')->user(),
                 'token' => $token
             ]);
         } catch (\Exception $e) {
@@ -83,7 +83,7 @@ class AuthController extends Controller
         try {
             return response()->json([
                 'success' => true,
-                'user' => auth()->user()
+                'user' => auth('api')->user()
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -97,8 +97,8 @@ class AuthController extends Controller
     public function logout()
     {
         try {
-            auth()->logout();
-            
+            auth('api')->logout();
+
             return response()->json([
                 'success' => true,
                 'message' => 'Successfully logged out'

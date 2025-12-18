@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -217,13 +216,4 @@ class ProductController extends Controller
         }
     }
 
-    // Simple test method
-    public function test()
-    {
-        return response()->json([
-            'success' => true,
-            'message' => 'ProductController is working!',
-            'timestamp' => now()
-        ]);
-    }
 }
